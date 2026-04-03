@@ -23,10 +23,10 @@ class AppActivity : AppCompatActivity() {
 
 
         binding.stats.data = listOf(
-            0.25F,
-            0.25F,
-            0.25F,
-            0.25F,
+            500F,
+            500F,
+            500F,
+            500F,
         )
     }
 }

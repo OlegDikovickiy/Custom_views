@@ -42,6 +42,7 @@ class StatsView @JvmOverloads constructor(
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
     }
+
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
         textAlign = Paint.Align.CENTER
@@ -68,16 +69,21 @@ class StatsView @JvmOverloads constructor(
             return
         }
 
+        val total = data.sum()
+        if (total <= 0f) {
+            return
+        }
+
         var startFrom = -90F
         for ((index, datum) in data.withIndex()) {
-            val angle = 360F * datum
+            val angle = 360F * datum / total
             paint.color = colors.getOrNull(index) ?: randomColor()
             canvas.drawArc(oval, startFrom, angle, false, paint)
             startFrom += angle
         }
 
         canvas.drawText(
-            "%.2f%%".format(data.sum() * 100),
+            "100.00%",
             center.x,
             center.y + textPaint.textSize / 4,
             textPaint,
